@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:01.750 --> 00:00:09.180
+Program Intelligence Platform is an AI-native program management platform any cross-functional team can plug into its own tools.
+
+2
+00:00:09.530 --> 00:00:16.136
+Here, Kubernetes on GitHub, Apache Kafka on Jira, and this repository itself run live on the exact same engine.
+
+3
+00:00:16.486 --> 00:00:22.721
+The Portfolio shows every program's stage, scope, biggest bottleneck, and what is waiting on human approval.
+
+4
+00:00:25.071 --> 00:00:31.213
+Open any program in Live Cockpit to compare the plan against real pull requests, reviews, and CI checks.
+
+5
+00:00:31.563 --> 00:00:37.623
+The header tracks live collector freshness and exact data timestamps, so you always know how current every fact is.
+
+6
+00:00:37.973 --> 00:00:44.277
+Deterministic rules compute flags and dependency paths—AI only explains, and a fact checker verifies every claim.
+
+7
+00:00:44.627 --> 00:00:53.033
+With the Time Machine, replay any past date using only data available then—like Feature 6395 missing Code Freeze and re-entering days later.
+
+8
+00:00:55.383 --> 00:01:01.420
+When delivery stalls in code review, Decision Studio runs discrete-event simulations with the Shadow-Org Simulator.
+
+9
+00:01:01.770 --> 00:01:07.262
+Pick a real reviewer pool and test a staffing change or an AI-era lever like doubled PR volume.
+
+10
+00:01:07.612 --> 00:01:14.821
+Baseline and scenario ranges appear side by side—and unvalidated models are clearly labeled not validated with real replay numbers.
+
+11
+00:01:17.171 --> 00:01:24.904
+Release readiness checks configurable criteria against live facts, linking every failing check to evidence before a human records go or no-go.
+
+12
+00:01:25.254 --> 00:01:32.684
+The RAID tracker keeps AI-extracted items in a human review queue, while Retro stays honest when no retro has run yet—never inventing data.
+
+13
+00:01:33.034 --> 00:01:42.241
+And AI-native PDLC tracks how humans, coding agents, and bots flow across seven stages, exposing where human verification lags behind machine-speed code.
+
+14
+00:01:44.591 --> 00:01:53.658
+Connect your tools plugs any organization into the same engine in three steps: connect planning and code tools, set four release dates, and watch your program fill in.
+
+15
+00:01:54.008 --> 00:02:01.775
+Access is read-only, no source code is stored, every organization stays isolated, and humans approve anything that leaves the platform.

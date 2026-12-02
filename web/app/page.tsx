@@ -2,9 +2,10 @@
 // release summary, feature #6395's timeline and the pod facts (GET /lab); the trust strip
 // from lib/measured.ts. A missing source hides that piece and never shows a stand-in number.
 import Link from "next/link";
+import { DemoWalkthrough } from "@/components/front/DemoWalkthrough";
 import { api, type FeatureDetail, type Summary } from "@/lib/api";
 import { fetchPodLab, type PodLab } from "@/lib/api-pdlc";
-import { DEMO_CHAPTERS, DEMO_LENGTH, STAGES, fraction, freezeReplay, shortDate, trustTiles, trustProof, verdictSummary, teamCards, PIPELINE, STEP_TAG, TRUST_RULES, type Tag, type WaitingLite } from "@/lib/front";
+import { STAGES, fraction, freezeReplay, shortDate, trustTiles, trustProof, verdictSummary, teamCards, PIPELINE, STEP_TAG, TRUST_RULES, type Tag, type WaitingLite } from "@/lib/front";
 import { frontStages, launchLearn } from "@/lib/stages";
 import { MEASURED, VERDICT_LABEL, VERDICT_TONE } from "@/lib/measured";
 import { stageLabel, type Portfolio, type PortfolioProgram } from "@/lib/portfolio";
@@ -76,7 +77,7 @@ export default async function FrontPage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={tourHref} className="inline-flex min-h-11 items-center rounded-lg bg-action px-5 text-sm font-semibold text-white hover:bg-action/90">
-                Take the {DEMO_LENGTH.replace(/^(\d+):00$/, "$1")}-minute live tour →
+                Take the 2-minute live tour →
               </Link>
               <Link href="/portfolio" className="inline-flex min-h-11 items-center rounded-lg border border-white/25 px-5 text-sm font-semibold text-white hover:bg-white/10">
                 See every program
@@ -123,7 +124,7 @@ export default async function FrontPage() {
 
         <Teams programs={programs} />
 
-        <Demo tourHref={tourHref} kube={kube} />
+        <DemoWalkthrough tourHref={tourHref} />
       </div>
     </div>
   );
@@ -375,46 +376,6 @@ function Measured() {
           ))}
         </ul>
       </details>
-    </section>
-  );
-}
-
-function Demo({ tourHref, kube }: { tourHref: string; kube: PortfolioProgram | undefined }) {
-  const href: Record<string, string> = {
-    front: "/",
-    cockpit: tourHref,
-    studio: kube ? releasePath(kube.project, kube.release, "/simulate") : "/portfolio",
-    pdlc: "/pdlc",
-    trust: "#measured",
-  };
-  return (
-    <section>
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-action">Recorded demo</p>
-      <h2 className="mt-2 font-heading text-3xl font-semibold tracking-tight">See it end to end in {DEMO_LENGTH.replace(/^(\d+):00$/, "$1")} minutes</h2>
-      <div className="mt-6 grid overflow-hidden rounded-2xl bg-ink text-white md:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)]">
-        <div className="flex min-h-[320px] flex-col items-center justify-center gap-4 bg-[#11173A] p-6">
-          <span aria-hidden className="flex h-16 w-16 items-center justify-center rounded-full bg-action/60">
-            <svg viewBox="0 0 16 16" className="ml-1 h-6 w-6 fill-white"><path d="M4 2.5v11l9-5.5z" /></svg>
-          </span>
-          <p className="text-sm text-slate-300">Recording not published yet · {DEMO_LENGTH}</p>
-        </div>
-        <div className="p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-indigo-300">Chapters</p>
-          <ol className="mt-3 space-y-1">
-            {DEMO_CHAPTERS.map((c, i) => (
-              <li key={c.at}>
-                <Link href={href[c.target]} className={`block rounded-lg px-3 py-2 ${i === 0 ? "border border-indigo-400/60 bg-action/30" : "hover:bg-white/5"}`}>
-                  <span className="block text-[11px] text-slate-400">{c.at}</span>
-                  <span className="block text-sm font-semibold">{c.title}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-          <Link href={tourHref} className="mt-4 inline-flex min-h-11 items-center px-3 text-sm font-semibold text-indigo-300 hover:underline">
-            Prefer to explore? Try it live →
-          </Link>
-        </div>
-      </div>
     </section>
   );
 }
