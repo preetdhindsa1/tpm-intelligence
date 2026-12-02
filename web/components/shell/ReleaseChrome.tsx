@@ -7,12 +7,12 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import type { SwitcherGroup } from "@/components/ReleaseSwitcher";
+import { FreshnessBanner, FreshnessMeta } from "@/components/shell/FreshnessStatus";
+import type { Freshness } from "@/lib/api";
 import { dayMonth, daysFrom } from "@/lib/cockpit";
 import { releasePath, switchPath } from "@/lib/routes";
 import { cockpitSection, writeLast } from "./model";
 import { programTitle } from "@/lib/names";
-
-const asOfLabel = (iso: string) => `${dayMonth(iso)}, ${new Date(iso).toISOString().slice(11, 16)} UTC`;
 
 /** "Code Freeze passed 17 Nov" / "Feature Freeze 3 Feb · in 9 days", in the team's own words. */
 export function freezeText(freeze: string | null, asOf: string, label = "Code Freeze"): string | null {
@@ -28,9 +28,9 @@ export function releaseText(release: string | null, asOf: string): string | null
   return d <= 0 ? `Released ${dayMonth(release)}` : `Release ${dayMonth(release)} · in ${d} day${d === 1 ? "" : "s"}`;
 }
 
-export function ReleaseChrome({ groups, project, release, displayName, hasLab, stage, codeFreezeAt, codeFreezeLabel, releaseAt, asOf }: {
+export function ReleaseChrome({ groups, project, release, displayName, hasLab, stage, codeFreezeAt, codeFreezeLabel, releaseAt, asOf, freshness }: {
   groups: SwitcherGroup[]; project: string; release: string; displayName: string; hasLab?: boolean; codeFreezeLabel?: string;
-  stage: string; codeFreezeAt: string | null; releaseAt: string | null; asOf: string;
+  stage: string; codeFreezeAt: string | null; releaseAt: string | null; asOf: string; freshness: Freshness | null;
 }) {
   const router = useRouter();
   const path = usePathname() ?? "";
@@ -39,7 +39,7 @@ export function ReleaseChrome({ groups, project, release, displayName, hasLab, s
   const section = cockpitSection(path);
   const studio = path.endsWith("/simulate");
   const title = studio ? "Decision Studio" : section === "" && !path.includes("/features/") ? "Live Cockpit" : null;
-  const meta = [freezeText(codeFreezeAt, asOf, codeFreezeLabel), releaseText(releaseAt, asOf), `Data as of ${asOfLabel(asOf)}`].filter(Boolean) as string[];
+  const meta = [freezeText(codeFreezeAt, asOf, codeFreezeLabel), releaseText(releaseAt, asOf)].filter(Boolean) as string[];
   return (
     <div className="space-y-3">
       <nav aria-label="Program" className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
@@ -60,6 +60,7 @@ export function ReleaseChrome({ groups, project, release, displayName, hasLab, s
           <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-slate-600">
             <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-action">Stage: {stage}</span>
             {meta.map((m) => <span key={m}>{m}</span>)}
+            <FreshnessMeta freshness={freshness} />
           </p>
         </div>
         {title === "Live Cockpit" && (
@@ -72,6 +73,7 @@ export function ReleaseChrome({ groups, project, release, displayName, hasLab, s
           <Link href={releasePath(project, release)} className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-800 hover:bg-slate-50">← Back to Live Cockpit</Link>
         )}
       </div>
+      <FreshnessBanner freshness={freshness} />
     </div>
   );
 }
