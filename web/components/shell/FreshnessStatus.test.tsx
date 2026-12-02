@@ -28,7 +28,7 @@ describe("FreshnessMeta and FreshnessBanner", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 
-  it("renders a warning banner with source status when a source is stale", () => {
+  it("renders a warning banner with distinct healthy and stale source chips", () => {
     const data = make({
       status: "stale", as_of: "2026-11-21T02:30:00Z",
       sources: [
@@ -41,6 +41,15 @@ describe("FreshnessMeta and FreshnessBanner", () => {
     expect(banner.textContent).toContain("Data as of 21 Nov, 02:30 UTC");
     expect(banner.textContent).toContain("Code (GitHub) has not synced since then");
     expect(banner.textContent).toContain("30 min ago · 3 failed polls in a row");
+
+    const chips = screen.getAllByRole("listitem");
+    expect(chips).toHaveLength(2);
+    expect(chips[0].getAttribute("data-stale")).toBe("false");
+    expect(chips[0].className).toContain("text-healthy");
+    expect(chips[0].className).toContain("border-emerald-200");
+    expect(chips[1].getAttribute("data-stale")).toBe("true");
+    expect(chips[1].className).toContain("text-warning");
+    expect(chips[1].className).toContain("border-amber-400");
   });
 
   it("warns about a missing code stream even when status=fresh", () => {
@@ -53,6 +62,10 @@ describe("FreshnessMeta and FreshnessBanner", () => {
     const banner = screen.getByRole("status");
     expect(banner.textContent).toContain("No code sync recorded yet");
     expect(banner.textContent).toContain("Code: not recorded");
+    const chips = screen.getAllByRole("listitem");
+    expect(chips[0].getAttribute("data-stale")).toBe("false");
+    expect(chips[1].getAttribute("data-stale")).toBe("true");
+    expect(chips[1].className).toContain("text-warning");
   });
 
   it("renders an honest unavailable state and no <time> element when as_of is null", () => {

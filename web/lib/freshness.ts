@@ -40,12 +40,14 @@ export function formatFreshnessTime(iso: string, timeZone?: string): string {
 export function formatAge(minutes: number | null): string | null {
   if (minutes === null || !Number.isFinite(minutes) || minutes < 0) return null;
   if (minutes < 1) return "under 1 min ago";
-  if (minutes < 60) return `${Math.round(minutes)} min ago`;
-  if (minutes < 1440) {
-    const h = Math.floor(minutes / 60), m = Math.round(minutes % 60);
+  const total = Math.round(minutes);
+  if (total < 60) return `${total} min ago`;
+  if (total < 1440) {
+    const h = Math.floor(total / 60);
+    const m = total % 60;
     return m > 0 ? `${h} h ${m} min ago` : `${h} h ago`;
   }
-  const d = Math.round(minutes / 1440);
+  const d = Math.round(total / 1440);
   return `${d} day${d === 1 ? "" : "s"} ago`;
 }
 
@@ -84,11 +86,14 @@ export function interpretFreshness(data: Freshness | null, timeZone?: string): F
     };
   }
   if (data.status === "stale" || staleSources.length > 0) {
-    const names = [...new Set(staleSources.map((s) => `${kindWord(s.kind)} (${systemLabel(s.system)})`))];
-    const who = names.length > 0 ? cap(join(names)) : "At least one source";
-    const verb = names.length > 1 ? "have" : "has";
+    const sourceNames = (list: SourceFreshness[]) => [
+      ...new Set(list.map((s) => `${kindWord(s.kind)} (${systemLabel(s.system)})`)),
+    ];
     const m = missingKinds.length > 0 ? ` No ${join(missingKinds)} sync has been recorded.` : "";
     if (asOf) {
+      const names = sourceNames(staleSources);
+      const who = names.length > 0 ? cap(join(names)) : "At least one source";
+      const verb = names.length > 1 ? "have" : "has";
       const time = formatFreshnessTime(asOf, timeZone);
       return {
         kind: "stale", tone: "warning", badge: `Stale · data as of ${time}`, headline: `Data as of ${time}`,
@@ -96,9 +101,25 @@ export function interpretFreshness(data: Freshness | null, timeZone?: string): F
         asOf, missingKinds, sources, showBanner: true,
       };
     }
+    const unsynced = sourceNames(staleSources.filter((s) => validIso(s.last_success_at) === null));
+    const overdue = sourceNames(staleSources.filter((s) => validIso(s.last_success_at) !== null));
+    let reason: string;
+    if (unsynced.length > 0 && overdue.length > 0) {
+      const uVerb = unsynced.length > 1 ? "have" : "has";
+      const oPhrase = overdue.length > 1 ? "are past their freshness threshold" : "is past its freshness threshold";
+      reason = `${cap(join(unsynced))} ${uVerb} not completed a sync yet, and ${join(overdue)} ${oPhrase}.`;
+    } else if (unsynced.length > 0) {
+      const uVerb = unsynced.length > 1 ? "have" : "has";
+      reason = `${cap(join(unsynced))} ${uVerb} not completed a sync yet.`;
+    } else if (overdue.length > 0) {
+      const oPhrase = overdue.length > 1 ? "are past their freshness threshold" : "is past its freshness threshold";
+      reason = `${cap(join(overdue))} ${oPhrase}, and the overall sync time is unavailable.`;
+    } else {
+      reason = "At least one source is stale, and the last sync time is unavailable.";
+    }
     return {
       kind: "stale", tone: "warning", badge: "Stale · sync time unavailable", headline: "Data is stale · last sync time unavailable",
-      detail: `${who} ${verb} not completed a sync yet. Counts and odds are not live.${m}`,
+      detail: `${reason} Counts and odds are not live.${m}`,
       asOf: null, missingKinds, sources, showBanner: true,
     };
   }

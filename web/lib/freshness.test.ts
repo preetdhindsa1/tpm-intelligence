@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Freshness, SourceFreshness } from "@/lib/api";
-import { formatFreshnessTime, interpretFreshness } from "./freshness";
+import { formatAge, formatFreshnessTime, interpretFreshness } from "./freshness";
 
 const src = (over: Partial<SourceFreshness> = {}): SourceFreshness => ({
   kind: "planning", system: "github", last_success_at: "2026-11-21T02:56:00Z",
@@ -83,5 +83,37 @@ describe("interpretFreshness", () => {
     expect(cases[1].badge).toBe("Freshness not known");
     expect(cases[2].badge).toBe("Final data (release shipped)");
     expect(cases[3].kind).toBe("unavailable");
+  });
+
+  it("distinguishes an unsynced source from an overdue stale source when as_of is null", () => {
+    const view = interpretFreshness(
+      make({
+        status: "stale",
+        as_of: null,
+        checked_at: "2026-11-21T03:00:00Z",
+        sources: [
+          src({ kind: "planning", system: "jira", last_success_at: "2026-11-21T01:00:00Z", age_minutes: 120.0, stale: true, stale_after_minutes: 70 }),
+          src({ kind: "code", system: "github", last_success_at: null, age_minutes: null, consecutive_failures: 2, stale: true, stale_after_minutes: 10 }),
+        ],
+      }),
+      "UTC",
+    );
+    expect(view.kind).toBe("stale");
+    expect(view.asOf).toBeNull();
+    expect(view.detail).toContain("Code (GitHub) has not completed a sync yet, and planning (Jira) is past its freshness threshold.");
+    expect(view.detail).not.toContain("planning (Jira) have not completed");
+    expect(view.detail).not.toContain("03:00");
+  });
+});
+
+describe("formatAge", () => {
+  it("rounds once before branching so boundaries never produce 60 min or 24 h", () => {
+    expect(formatAge(null)).toBeNull();
+    expect(formatAge(0.4)).toBe("under 1 min ago");
+    expect(formatAge(59.4)).toBe("59 min ago");
+    expect(formatAge(59.6)).toBe("1 h ago");
+    expect(formatAge(119.6)).toBe("2 h ago");
+    expect(formatAge(125.4)).toBe("2 h 5 min ago");
+    expect(formatAge(1439.6)).toBe("1 day ago");
   });
 });
