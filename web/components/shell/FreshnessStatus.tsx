@@ -15,6 +15,8 @@ const BANNER: Record<FreshnessTone, string> = {
   warning: "border-amber-200 bg-warning-bg text-warning",
   neutral: "border-slate-200 bg-slate-100 text-slate-700",
 };
+const CHIP_OK = "border border-emerald-200 bg-white/85 text-healthy";
+const CHIP_STALE = "border border-amber-400 bg-white text-warning";
 
 /** Renders UTC on SSR and switches to the viewer's local time zone on the client. */
 function useViewerTimeZone(override?: string): string | undefined {
@@ -49,13 +51,23 @@ export function FreshnessBanner({ freshness, timeZone }: { freshness: Freshness 
       {(view.sources.length > 0 || view.missingKinds.length > 0) && (
         <ul className="mt-2 flex flex-wrap gap-2 text-xs">
           {view.sources.map((s) => (
-            <li key={s.key} className="rounded-md bg-white/75 px-2.5 py-1 text-slate-800">
-              <span className="font-medium">{s.label}:</span> {s.statusText}
+            <li
+              key={s.key}
+              data-stale={s.stale ? "true" : "false"}
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 ${s.stale ? CHIP_STALE : CHIP_OK}`}
+            >
+              <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${s.stale ? "bg-amber-600" : "bg-emerald-600"}`} />
+              <span className="font-semibold">{s.label}:</span> {s.statusText}
             </li>
           ))}
           {view.missingKinds.map((k) => (
-            <li key={`missing:${k}`} className="rounded-md bg-white/75 px-2.5 py-1 text-slate-800">
-              <span className="font-medium">{k === "planning" ? "Planning" : "Code"}:</span> not recorded
+            <li
+              key={`missing:${k}`}
+              data-stale="true"
+              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 ${CHIP_STALE}`}
+            >
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-amber-600" />
+              <span className="font-semibold">{k === "planning" ? "Planning" : "Code"}:</span> not recorded
             </li>
           ))}
         </ul>
