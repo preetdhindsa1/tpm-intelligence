@@ -22,16 +22,42 @@ export const STAGES: { n: string; stage: string; title: string; body: string; ta
   { n: "05", stage: "Learn", title: "Retros + RAID", body: "What slipped and when it was first visible; risks and decisions from meetings.", tags: [{ text: "Planned", tone: "planned" }] },
 ];
 
-export const DEMO_LENGTH = "2:00";
+export const DEMO_LENGTH = "2:03";
 
-/** Chapters of the recorded demo. Each one links to the live screen it shows. */
-export const DEMO_CHAPTERS = [
-  { at: "0:00", title: "The problem: code is cheap, certainty isn't", target: "front" },
-  { at: "0:20", title: "Live Cockpit: replay Kubernetes v1.38", target: "cockpit" },
-  { at: "0:50", title: "Decision Studio: simulate and decide", target: "studio" },
-  { at: "1:15", title: "AI-native PDLC: the pod of 4", target: "pdlc" },
-  { at: "1:40", title: "Trust: every number checked", target: "trust" },
-] as const;
+export const DEMO_MEDIA = {
+  src: "/demo/program-intelligence-product-walkthrough.mp4",
+  poster: "/demo/program-intelligence-product-walkthrough-poster.png",
+  captions: "/demo/program-intelligence-product-walkthrough.vtt",
+  durationSeconds: 123,
+  recordedDate: "2 Dec 2026",
+} as const;
+
+export type DemoChapter = {
+  readonly at: string;
+  readonly seconds: number;
+  readonly title: string;
+  readonly target: "portfolio" | "cockpit" | "studio" | "pdlc" | "connect";
+};
+
+/** Chapters of the recorded demo. Each timestamp matches the start of that chapter in DEMO_MEDIA.src. */
+export const DEMO_CHAPTERS: readonly DemoChapter[] = [
+  { at: "0:00", seconds: 0, title: "Portfolio: every program across GitHub and Jira", target: "portfolio" },
+  { at: "0:23", seconds: 23, title: "Live Cockpit and time machine: facts, freshness and replay", target: "cockpit" },
+  { at: "0:54", seconds: 54, title: "Decision Studio: Shadow-Org Simulator what-ifs", target: "studio" },
+  { at: "1:15", seconds: 75, title: "Launch, Learn and AI-native PDLC: readiness, RAID and pod flow", target: "pdlc" },
+  { at: "1:43", seconds: 103, title: "Connect your tools: plug in any team in three steps", target: "connect" },
+];
+
+/** Index of the active chapter for a given playback position in seconds. */
+export function activeChapterIndex(chapters: readonly Pick<DemoChapter, "seconds">[], currentTime: number): number {
+  if (chapters.length === 0) return 0;
+  const t = Number.isFinite(currentTime) ? Math.max(0, currentTime) : 0;
+  let active = 0;
+  for (let i = 0; i < chapters.length; i += 1) {
+    if (t >= chapters[i].seconds) active = i;
+  }
+  return active;
+}
 
 /** Days between two timestamps, rounded to the nearest day; null when either is missing. */
 export function daysBetween(from: string | null | undefined, to: string | null | undefined): number | null {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEMO_CHAPTERS, PIPELINE, STAGES, TRUST_RULES, daysBetween, fraction, freezeReplay, shortDate, teamCards, trustProof, trustTiles, verdictSummary } from "./front";
+import { DEMO_CHAPTERS, DEMO_MEDIA, PIPELINE, STAGES, TRUST_RULES, activeChapterIndex, daysBetween, fraction, freezeReplay, shortDate, teamCards, trustProof, trustTiles, verdictSummary } from "./front";
 import { MEASURED } from "./measured";
 import { toolsLabel } from "./portfolio";
 
@@ -38,9 +38,23 @@ describe("front page facts", () => {
     expect(toolsLabel({})).toBe("");
   });
 
-  it("has five stages and five chapters", () => {
+  it("has five stages and five ordered demo chapters matching the video assets", () => {
     expect(STAGES.map((s) => s.stage)).toEqual(["Plan", "Build", "Verify", "Launch", "Learn"]);
     expect(DEMO_CHAPTERS).toHaveLength(5);
+    expect(DEMO_CHAPTERS.map((c) => c.seconds)).toEqual([0, 23, 54, 75, 103]);
+    expect(DEMO_MEDIA.src).toBe("/demo/program-intelligence-product-walkthrough.mp4");
+    expect(DEMO_MEDIA.poster).toBe("/demo/program-intelligence-product-walkthrough-poster.png");
+    expect(DEMO_MEDIA.captions).toBe("/demo/program-intelligence-product-walkthrough.vtt");
+  });
+
+  it("tracks the active chapter index from playback position", () => {
+    expect(activeChapterIndex(DEMO_CHAPTERS, -5)).toBe(0);
+    expect(activeChapterIndex(DEMO_CHAPTERS, 0)).toBe(0);
+    expect(activeChapterIndex(DEMO_CHAPTERS, 22.9)).toBe(0);
+    expect(activeChapterIndex(DEMO_CHAPTERS, 23)).toBe(1);
+    expect(activeChapterIndex(DEMO_CHAPTERS, 60)).toBe(2);
+    expect(activeChapterIndex(DEMO_CHAPTERS, 75)).toBe(3);
+    expect(activeChapterIndex(DEMO_CHAPTERS, 120)).toBe(4);
   });
 });
 
