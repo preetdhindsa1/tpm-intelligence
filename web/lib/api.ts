@@ -151,6 +151,7 @@ export const api = {
   dependencies: (release: string, includeRemoved = false) =>
     get<Dependencies>(`/releases/${release}/dependencies${includeRemoved ? "?include_removed=true" : ""}`),
   updates: (release: string) => get<ExecUpdate[]>(`/releases/${release}/updates`),
+  freshness: (release: string) => get<Freshness>(`/releases/${encodeURIComponent(release)}/freshness`),
   portfolio: () => get<Portfolio>("/portfolio"),
   lab: (project: string, release?: string, cap = 2, lines = 400) => {
     const query = new URLSearchParams({ project, cap: String(cap), lines: String(lines) });
@@ -452,4 +453,25 @@ export type Snapshots = {
   release: string;
   current_model_version: string;
   runs: { snapshot_date: string; as_of: string; model_version: string; features: number }[];
+};
+
+// Collector sync health per release (ADR-0036, docs/api/freshness-contract.md).
+export type FreshnessStatus = "fresh" | "stale" | "final" | "unknown";
+
+export type SourceFreshness = {
+  kind: string;
+  system: string;
+  last_success_at: string | null;
+  age_minutes: number | null;
+  consecutive_failures: number;
+  stale: boolean;
+  stale_after_minutes: number;
+};
+
+export type Freshness = {
+  release: string;
+  status: FreshnessStatus;
+  as_of: string | null;
+  checked_at: string;
+  sources: SourceFreshness[];
 };

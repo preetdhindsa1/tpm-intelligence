@@ -1,6 +1,7 @@
 import { CockpitTabs } from "@/components/shell/CockpitTabs";
 import { ReleaseChrome } from "@/components/shell/ReleaseChrome";
 import { stageOf } from "@/components/shell/model";
+import { api } from "@/lib/api";
 import { releaseFromParams, releaseList } from "@/lib/release-page";
 import { groupByProject } from "@/lib/routes";
 
@@ -12,7 +13,11 @@ export default async function ReleaseLayout({
   params: Promise<{ project: string; name: string }>;
 }) {
   const release = await releaseFromParams(params);
-  const groups = groupByProject(await releaseList()).map((g) => ({
+  const [releases, freshness] = await Promise.all([
+    releaseList(),
+    api.freshness(release.key).catch(() => null),
+  ]);
+  const groups = groupByProject(releases).map((g) => ({
     slug: g.slug,
     displayName: g.displayName,
     releases: g.releases.map((r) => r.name),
@@ -31,6 +36,7 @@ export default async function ReleaseLayout({
         codeFreezeLabel={release.code_freeze_label}
         releaseAt={release.release_at}
         asOf={release.as_of}
+        freshness={freshness}
       />
       <CockpitTabs project={release.project} release={release.name} />
       <div className="min-w-0">{children}</div>
