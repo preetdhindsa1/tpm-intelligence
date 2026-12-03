@@ -110,7 +110,10 @@ export function cockpitSection(path: string): string | null {
 }
 
 export function commandItems(path: string, last: LastProgram | null): { href: string; label: string }[] {
-  const top = destinations(path, last).map(({ href, label }) => ({ href, label }));
+  const top = [
+    ...destinations(path, last).map(({ href, label }) => ({ href, label })),
+    { href: "/review/linking", label: "Review tools · Linking cases" },
+  ];
   const here = releaseFromPath(path);
   if (!here) return top;
   const base = `/projects/${encodeURIComponent(here.project)}/releases/${encodeURIComponent(here.release)}`;

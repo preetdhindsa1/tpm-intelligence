@@ -29,6 +29,7 @@ describe("shell", () => {
     expect(currentId("/projects/kubernetes/releases/v1.38")).toBe("cockpit");
     const labels = commandItems("/projects/kubernetes/releases/v1.38", null).map((i) => i.label);
     expect(labels).toContain("Live Cockpit · Link review");
+    expect(labels).toContain("Review tools · Linking cases");
     expect(labels).not.toContain("Simulations");
   });
 
