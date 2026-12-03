@@ -32,9 +32,10 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Row }
 
 export function OutcomeChart({ summary }: { summary: Summary }) {
   const rows = outcomeRows(summary);
+  const chartSummary = rows.map((r) => `${r.label}: ${r.count}`).join(", ");
   return (
     <div className="flex h-full flex-col">
-      <div className="min-h-0 flex-1">
+      <figure className="min-h-0 flex-1" role="img" aria-label={`Outcomes at Code Freeze: ${chartSummary}`}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 36, bottom: 4, left: 4 }} barCategoryGap={6}>
             <XAxis type="number" hide allowDecimals={false} />
@@ -55,20 +56,29 @@ export function OutcomeChart({ summary }: { summary: Summary }) {
             </Bar>
           </BarChart>
         </ResponsiveContainer>
-      </div>
+      </figure>
       <details className="mt-2 text-xs text-slate-600">
-        <summary className="cursor-pointer">Show as table</summary>
-        <table className="mt-1 w-full text-left">
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.outcome} className="border-t align-top">
-                <td className="py-1 pr-2 font-medium">{r.label}</td>
-                <td className="py-1 pr-2">{r.count}</td>
-                <td className="py-1">{r.features.join("; ")}</td>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-slate-700">Show as table</summary>
+        <div className="mt-1 overflow-x-auto" tabIndex={0} role="region" aria-label="Outcomes at Code Freeze data">
+          <table className="w-full text-left">
+            <thead className="text-slate-600">
+              <tr>
+                <th scope="col" className="py-1 pr-2">Outcome</th>
+                <th scope="col" className="py-1 pr-2">Count</th>
+                <th scope="col" className="py-1">Features</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.outcome} className="border-t align-top">
+                  <td className="py-1 pr-2 font-medium">{r.label}</td>
+                  <td className="py-1 pr-2">{r.count}</td>
+                  <td className="py-1">{r.features.join("; ")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </details>
     </div>
   );

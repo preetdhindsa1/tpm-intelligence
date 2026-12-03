@@ -8,7 +8,7 @@ const STYLE = {
 };
 
 export function FlagChips({ flags }: { flags: Flag[] }) {
-  if (!flags.length) return <span className="text-xs text-slate-400">none</span>;
+  if (!flags.length) return <span className="text-xs text-slate-600">none</span>;
   return (
     <div className="flex flex-wrap gap-1">
       {sortFlags(flags).map((f) => (

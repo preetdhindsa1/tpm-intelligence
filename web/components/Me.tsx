@@ -31,7 +31,7 @@ export function ApproverNote({ me, action }: { me: Me | null; action: string }) 
         <>Signed in as {me.login}, who is not an approver, so you can read but not {action}.</>
       ) : (
         <>
-          <Link href="/api/auth/signin" prefetch={false} className="font-medium text-action hover:underline">
+          <Link href="/api/auth/signin" prefetch={false} className="font-medium text-action underline underline-offset-2 hover:text-indigo-800">
             Sign in with GitHub
           </Link>{" "}
           as an approver to {action}. Reading is open to everyone.

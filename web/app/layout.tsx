@@ -19,11 +19,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en">
       <body className={`${inter.variable} ${grotesk.variable} min-h-screen bg-canvas font-sans text-slate-900 antialiased`}>
-        <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-3 focus:py-2">
+        <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-slate-900 focus:shadow-lg">
           Skip to content
         </a>
         <SiteHeader login={session?.login ?? null} signIn={githubEnabled() || devLoginEnabled()} />
-        <main id="content" className="mx-auto max-w-[1600px] px-6 py-6">
+        <main id="content" tabIndex={-1} className="mx-auto max-w-[1600px] px-4 py-4 focus:outline-none sm:px-6 sm:py-6">
           {children}
         </main>
       </body>

@@ -12,7 +12,7 @@ export function PdlcView({ pod, asOf, total, merged }: { pod: Pod; asOf: string;
   const cur = pod.flow[si];
   return (
     <div className="space-y-6">
-      <section className="-mx-6 -mt-6 bg-ink px-6 pb-10 pt-8 text-white">
+      <section className="-mx-4 -mt-4 bg-ink px-4 pb-8 pt-6 text-white sm:-mx-6 sm:-mt-6 sm:px-6 sm:pb-10 sm:pt-8">
         <div className="mx-auto max-w-[1400px]">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-indigo-300">AI-native PDLC</span>
@@ -97,20 +97,22 @@ export function PdlcView({ pod, asOf, total, merged }: { pod: Pod; asOf: string;
         <section className="rounded-2xl border bg-white p-6">
           <h2 className="font-heading text-lg font-semibold">Pod metrics vs starting targets</h2>
           <p className="text-sm text-slate-600">Medians only from 5+ merged PRs in a lane (R22).</p>
-          <table className="mt-3 w-full text-left text-sm">
-            <thead className="text-xs uppercase text-slate-500">
-              <tr><th className="py-1">Metric</th><th>Target</th><th>Now</th></tr>
-            </thead>
-            <tbody>
-              {pod.metrics.map((m) => (
-                <tr key={m.metric} className="border-t align-top">
-                  <td className="py-2 pr-2">{METRIC_NAME[m.metric] ?? m.metric}</td>
-                  <td className="pr-2">{m.target}</td>
-                  <td className={m.value === null ? "text-slate-600" : "font-medium"}>{metricValue(m)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Pod metrics vs starting targets">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs uppercase text-slate-600">
+                <tr><th scope="col" className="py-1">Metric</th><th scope="col">Target</th><th scope="col">Now</th></tr>
+              </thead>
+              <tbody>
+                {pod.metrics.map((m) => (
+                  <tr key={m.metric} className="border-t align-top">
+                    <td className="py-2 pr-2">{METRIC_NAME[m.metric] ?? m.metric}</td>
+                    <td className="pr-2">{m.target}</td>
+                    <td className={m.value === null ? "text-slate-600" : "font-medium"}>{metricValue(m)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
         <section className="rounded-2xl border bg-white p-6">
           <h2 className="font-heading text-lg font-semibold">Pod rules, checked against real PRs</h2>

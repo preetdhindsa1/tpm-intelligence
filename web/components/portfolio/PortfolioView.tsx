@@ -29,9 +29,9 @@ export function PortfolioView({ data, stage }: { data: Portfolio; stage?: string
     <div className="mx-auto max-w-[1400px] space-y-8 py-4">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-heading text-4xl font-bold tracking-tight">Here are the live programs.</h1>
+          <h1 className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">Here are the live programs.</h1>
           <p className="mt-2 text-slate-600">{portfolioSummary(data.totals)}</p>
-          <p className="mt-1 text-xs text-slate-500">Data as of {formatUtc(data.as_of)}</p>
+          <p className="mt-1 text-xs text-slate-600">Data as of {formatUtc(data.as_of)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <StageFilter current={stage ?? null} />
@@ -80,69 +80,127 @@ function ProgramTable({ programs, skipped, coming, filtered }: { programs: Portf
       : <EmptyState title="No programs yet" body="No team has a release the portfolio can show." />;
   }
   return (
-    <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-      <table className="w-full min-w-[960px] text-sm">
-        <thead className="border-b border-slate-200">
-          <tr>
-            <th className={TH}>Program</th>
-            <th className={TH}>Where it is: stage: Plan → Build → Verify → Launch → Learn</th>
-            <th className={TH}>Scope</th>
-            <th className={TH}>Biggest bottleneck</th>
-            <th className={TH}>Next decision</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {programs.map((p) => {
-            const href = p.next_decision ? decisionHref(p.project, p.release, p.next_decision.kind) : null;
-            const text = bottleneckText(p.bottleneck);
-            return (
-              <tr key={p.key} className="align-middle">
-                <td className="px-6 py-5">
-                  <Link href={releasePath(p.project, p.release)} className="font-heading text-base font-semibold text-slate-900 hover:text-action hover:underline">
-                    {programTitle(p.display_name, p.release, p.has_lab)}
-                  </Link>
-                  <p className="mt-0.5 text-slate-500">{p.has_lab ? "This repo · Claude, Cursor, Dependabot, human" : programSubline(p)}</p>
-                  {approvalNotes(p.project, skipped).map((note) => (
-                    <p key={note} className="mt-1 text-xs text-warning">{note}</p>
-                  ))}
-                </td>
-                <td className="w-[28%] px-6 py-5">
-                  <StageBar
-                    stages={p.stage.stages}
-                    modules={launchLearn(coming, {
-                      launch: releasePath(p.project, p.release, "/readiness"),
-                      learn: releasePath(p.project, p.release, "/retro"),
-                    }, p.has_retro === true)}
-                  />
-                  <p className="mt-2 text-slate-600">{stageLine(p)}</p>
-                </td>
-                <td className="px-6 py-5">
-                  <p className="font-heading text-2xl font-bold text-slate-900">{p.scope.features_in_release}</p>
-                  <p className="whitespace-nowrap text-slate-500">{p.has_lab ? "features planned" : `features in · ${p.scope.features_ever} ever`}</p>
-                </td>
-                <td className="px-6 py-5">
-                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${severityClass(p.bottleneck.severity)}`}>
-                    {bottleneckTag(p.bottleneck)}
-                  </span>
-                  {text && <p className="mt-1.5 text-slate-600">{text}</p>}
-                </td>
-                <td className="px-6 py-5">
-                  {p.next_decision ? (
-                    href ? (
-                      <Link href={href} className="inline-flex min-h-11 items-center font-semibold text-action hover:underline">{p.next_decision.label} →</Link>
-                    ) : (
-                      <span className="text-slate-600">{p.next_decision.label}</span>
-                    )
+    <>
+      <ul className="space-y-4 md:hidden" aria-label="Live programs">
+        {programs.map((p) => {
+          const href = p.next_decision ? decisionHref(p.project, p.release, p.next_decision.kind) : null;
+          const text = bottleneckText(p.bottleneck);
+          return (
+            <li key={p.key} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm">
+              <div>
+                <Link href={releasePath(p.project, p.release)} className="font-heading text-base font-semibold text-slate-900 hover:text-action hover:underline">
+                  {programTitle(p.display_name, p.release, p.has_lab)}
+                </Link>
+                <p className="mt-0.5 text-slate-600">{p.has_lab ? "This repo · Claude, Cursor, Dependabot, human" : programSubline(p)}</p>
+                {approvalNotes(p.project, skipped).map((note) => (
+                  <p key={note} className="mt-1 text-xs text-warning">{note}</p>
+                ))}
+              </div>
+              <div>
+                <p className="mb-1.5 text-xs font-medium uppercase tracking-wider text-slate-600">Stage</p>
+                <StageBar
+                  stages={p.stage.stages}
+                  modules={launchLearn(coming, {
+                    launch: releasePath(p.project, p.release, "/readiness"),
+                    learn: releasePath(p.project, p.release, "/retro"),
+                  }, p.has_retro === true)}
+                />
+                <p className="mt-1.5 text-slate-600">{stageLine(p)}</p>
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-slate-100 pt-3">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-wider text-slate-600">Scope</p>
+                  <p className="font-heading text-xl font-bold text-slate-900">
+                    {p.scope.features_in_release}{" "}
+                    <span className="font-sans text-sm font-normal text-slate-600">
+                      {p.has_lab ? "features planned" : `features in · ${p.scope.features_ever} ever`}
+                    </span>
+                  </p>
+                </div>
+                <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${severityClass(p.bottleneck.severity)}`}>
+                  {bottleneckTag(p.bottleneck)}
+                </span>
+              </div>
+              {text && <p className="text-slate-600">{text}</p>}
+              <div className="border-t border-slate-100 pt-2">
+                {p.next_decision ? (
+                  href ? (
+                    <Link href={href} className="inline-flex min-h-11 items-center font-semibold text-action hover:underline">{p.next_decision.label} →</Link>
                   ) : (
-                    <span className="text-slate-500">Nothing waiting</span>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+                    <span className="text-slate-600">{p.next_decision.label}</span>
+                  )
+                ) : (
+                  <span className="text-slate-600">Nothing waiting</span>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="hidden overflow-x-auto rounded-2xl border border-slate-200 bg-white md:block" tabIndex={0} role="region" aria-label="Live programs">
+        <table className="w-full min-w-[960px] text-sm">
+          <thead className="border-b border-slate-200">
+            <tr>
+              <th scope="col" className={TH}>Program</th>
+              <th scope="col" className={TH}>Where it is: stage: Plan → Build → Verify → Launch → Learn</th>
+              <th scope="col" className={TH}>Scope</th>
+              <th scope="col" className={TH}>Biggest bottleneck</th>
+              <th scope="col" className={TH}>Next decision</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {programs.map((p) => {
+              const href = p.next_decision ? decisionHref(p.project, p.release, p.next_decision.kind) : null;
+              const text = bottleneckText(p.bottleneck);
+              return (
+                <tr key={p.key} className="align-middle">
+                  <td className="px-6 py-5">
+                    <Link href={releasePath(p.project, p.release)} className="font-heading text-base font-semibold text-slate-900 hover:text-action hover:underline">
+                      {programTitle(p.display_name, p.release, p.has_lab)}
+                    </Link>
+                    <p className="mt-0.5 text-slate-600">{p.has_lab ? "This repo · Claude, Cursor, Dependabot, human" : programSubline(p)}</p>
+                    {approvalNotes(p.project, skipped).map((note) => (
+                      <p key={note} className="mt-1 text-xs text-warning">{note}</p>
+                    ))}
+                  </td>
+                  <td className="w-[28%] px-6 py-5">
+                    <StageBar
+                      stages={p.stage.stages}
+                      modules={launchLearn(coming, {
+                        launch: releasePath(p.project, p.release, "/readiness"),
+                        learn: releasePath(p.project, p.release, "/retro"),
+                      }, p.has_retro === true)}
+                    />
+                    <p className="mt-2 text-slate-600">{stageLine(p)}</p>
+                  </td>
+                  <td className="px-6 py-5">
+                    <p className="font-heading text-2xl font-bold text-slate-900">{p.scope.features_in_release}</p>
+                    <p className="whitespace-nowrap text-slate-600">{p.has_lab ? "features planned" : `features in · ${p.scope.features_ever} ever`}</p>
+                  </td>
+                  <td className="px-6 py-5">
+                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${severityClass(p.bottleneck.severity)}`}>
+                      {bottleneckTag(p.bottleneck)}
+                    </span>
+                    {text && <p className="mt-1.5 text-slate-600">{text}</p>}
+                  </td>
+                  <td className="px-6 py-5">
+                    {p.next_decision ? (
+                      href ? (
+                        <Link href={href} className="inline-flex min-h-11 items-center font-semibold text-action hover:underline">{p.next_decision.label} →</Link>
+                      ) : (
+                        <span className="text-slate-600">{p.next_decision.label}</span>
+                      )
+                    ) : (
+                      <span className="text-slate-600">Nothing waiting</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 

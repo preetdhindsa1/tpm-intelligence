@@ -67,15 +67,16 @@ export function ExecUpdatePanel({ release }: { release: string }) {
       <ApproverNote me={me} action="draft, edit or approve updates" />
       <div className="flex flex-wrap items-center gap-2">
         <button
+          type="button"
           onClick={draft}
           disabled={busy !== null || !canAct}
-          className="rounded bg-action px-3 py-1.5 text-sm font-medium text-white hover:bg-action/90 disabled:opacity-50"
+          className="inline-flex min-h-11 items-center rounded-lg bg-action px-4 text-sm font-medium text-white hover:bg-action/90 disabled:opacity-50"
         >
           Draft update
         </button>
         {updates.length ? (
           <select
-            className="rounded border bg-white px-2 py-1 text-sm"
+            className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 text-sm"
             value={selected ?? ""}
             onChange={(e) => setSelected(Number(e.target.value))}
             aria-label="Choose an update"
@@ -87,11 +88,11 @@ export function ExecUpdatePanel({ release }: { release: string }) {
             ))}
           </select>
         ) : null}
-        {busy ? <span className="text-sm text-slate-500" aria-live="polite">{busy}</span> : null}
+        {busy ? <span className="text-sm text-slate-600" aria-live="polite">{busy}</span> : null}
       </div>
-      {error ? <p className="rounded border border-rose-200 bg-rose-50 p-2 text-sm text-rose-800">{error}</p> : null}
-      {!loaded ? <p className="text-sm text-slate-500">Loading updates…</p> : null}
-      {loaded && !current && !busy && !error ? <p className="text-sm text-slate-500">No updates yet.</p> : null}
+      {error ? <p role="alert" className="rounded border border-rose-200 bg-rose-50 p-2 text-sm text-rose-800">{error}</p> : null}
+      {!loaded ? <p className="text-sm text-slate-600">Loading updates…</p> : null}
+      {loaded && !current && !busy && !error ? <p className="text-sm text-slate-600">No updates yet.</p> : null}
       {current ? <UpdateView key={current.id} update={current} release={release} onChange={replace} run={run} canAct={canAct} /> : null}
     </div>
   );
@@ -193,7 +194,8 @@ function UpdateView({
                         }
                       />
                       <button
-                        className="h-fit rounded border px-2 py-1 text-xs text-rose-700 hover:bg-rose-50"
+                        type="button"
+                        className="inline-flex min-h-11 items-center rounded border px-3 text-xs text-rose-700 hover:bg-rose-50"
                         onClick={() => setDraftSections((s) => ({ ...s, [name]: s[name].filter((_, j) => j !== i) }))}
                       >
                         Remove
@@ -245,37 +247,37 @@ function UpdateView({
           <div className="flex flex-wrap gap-2">
             {editing ? (
               <>
-                <button onClick={save} className="rounded bg-slate-800 px-3 py-1.5 text-sm text-white hover:bg-slate-900">Save and re-check</button>
-                <button onClick={() => { setDraftSections(update.sections); setEditing(false); }} className="rounded border px-3 py-1.5 text-sm">Cancel</button>
+                <button type="button" onClick={save} className="inline-flex min-h-11 items-center rounded-lg bg-slate-800 px-4 text-sm text-white hover:bg-slate-900">Save and re-check</button>
+                <button type="button" onClick={() => { setDraftSections(update.sections); setEditing(false); }} className="inline-flex min-h-11 items-center rounded-lg border px-4 text-sm">Cancel</button>
               </>
             ) : (
-              <button onClick={() => setEditing(true)} disabled={!canAct} className="rounded border px-3 py-1.5 text-sm hover:bg-slate-50 disabled:opacity-50">Edit</button>
+              <button type="button" onClick={() => setEditing(true)} disabled={!canAct} className="inline-flex min-h-11 items-center rounded-lg border px-4 text-sm hover:bg-slate-50 disabled:opacity-50">Edit</button>
             )}
           </div>
           {!editing ? (
             <div className="space-y-2">
               {update.warnings.length ? (
-                <label className="flex items-center gap-2 text-sm">
+                <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
                   <input type="checkbox" checked={ackWarnings} onChange={(e) => setAckWarnings(e.target.checked)} />
                   I accept the edited claims that fail the fact check.
                 </label>
               ) : null}
               {update.stale ? (
-                <label className="flex items-center gap-2 text-sm">
+                <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
                   <input type="checkbox" checked={ackStale} onChange={(e) => setAckStale(e.target.checked)} />
                   I accept that the facts changed since this draft.
                 </label>
               ) : null}
               <input
-                className="w-full rounded border px-2 py-1 text-sm"
+                className="min-h-11 w-full rounded-lg border border-slate-300 px-3 text-sm"
                 placeholder="Note (optional)"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 aria-label="Decision note"
               />
-              <div className="flex gap-2">
-                <button onClick={() => decide("approve")} disabled={!canAct} className="rounded bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50">Approve</button>
-                <button onClick={() => decide("reject")} disabled={!canAct} className="rounded border px-3 py-1.5 text-sm hover:bg-slate-50 disabled:opacity-50">Reject</button>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => decide("approve")} disabled={!canAct} className="inline-flex min-h-11 items-center rounded-lg bg-emerald-700 px-4 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-50">Approve</button>
+                <button type="button" onClick={() => decide("reject")} disabled={!canAct} className="inline-flex min-h-11 items-center rounded-lg border px-4 text-sm hover:bg-slate-50 disabled:opacity-50">Reject</button>
               </div>
             </div>
           ) : null}
@@ -292,11 +294,12 @@ function UpdateView({
           {update.status === "approved" ? (
             <>
               <button
+                type="button"
                 onClick={async () => {
                   await navigator.clipboard.writeText(update.markdown);
                   setCopied(true);
                 }}
-                className="rounded bg-slate-800 px-3 py-1.5 text-sm text-white hover:bg-slate-900"
+                className="inline-flex min-h-11 items-center rounded-lg bg-slate-800 px-4 text-sm text-white hover:bg-slate-900"
               >
                 {copied ? "Copied" : "Copy as Markdown"}
               </button>

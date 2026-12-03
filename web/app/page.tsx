@@ -62,9 +62,9 @@ export default async function FrontPage() {
   );
 
   return (
-    <div className="-mx-6 -my-6">
+    <div className="-mx-4 -my-4 sm:-mx-6 sm:-my-6">
       <section className="bg-ink text-white">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-indigo-300">AI-native program management · every fact verified</p>
             <h1 className="mt-4 font-heading text-4xl font-bold leading-[1.08] tracking-tight md:text-[3.4rem]">
@@ -90,7 +90,7 @@ export default async function FrontPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-16 px-6 py-16">
+      <div className="mx-auto max-w-6xl space-y-16 px-4 py-12 sm:px-6 sm:py-16">
         <section>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-action">The whole program, one platform</p>
           <h2 className="mt-2 font-heading text-3xl font-semibold tracking-tight">From plan to launch, every stage has a module</h2>
@@ -267,7 +267,7 @@ function HowItWorks() {
       <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
         {PIPELINE.map((step, i) => (
           <li key={step.n} className="relative flex flex-col rounded-2xl border border-slate-200 bg-white p-4">
-            <p className="text-xs font-medium text-slate-400">{step.n}</p>
+            <p className="text-xs font-medium text-slate-600">{step.n}</p>
             <h3 className="mt-1 font-heading text-lg font-semibold">{step.title}</h3>
             <p className="mt-1 flex-1 text-sm leading-6 text-slate-600">{step.body}</p>
             <p className="mt-3">
@@ -369,8 +369,8 @@ function Measured() {
               <p><span className={`rounded-full px-2 py-0.5 text-xs font-medium ${VERDICT_TONE[item.verdict]}`}>{VERDICT_LABEL[item.verdict]}</span></p>
               <p className="mt-2 font-heading text-xl font-semibold">{item.value}</p>
               <p className="text-sm text-slate-800">{item.label}</p>
-              <p className="mt-1 flex-1 text-xs leading-5 text-slate-500">{item.detail}</p>
-              <p className="mt-2 text-xs text-slate-400">{item.measured ? `Measured ${item.measured}` : "TBD (not yet measured)"}</p>
+              <p className="mt-1 flex-1 text-xs leading-5 text-slate-600">{item.detail}</p>
+              <p className="mt-2 text-xs text-slate-600">{item.measured ? `Measured ${item.measured}` : "TBD (not yet measured)"}</p>
             </li>
           ))}
         </ul>

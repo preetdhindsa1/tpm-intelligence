@@ -219,7 +219,7 @@ export function DependencyMap({
   }
   // Picking a partner in the side panel stays inside its group (partners share a group).
   const chip = (active: boolean) =>
-    `rounded-full border px-3 py-1 text-xs ${active ? "border-indigo-300 bg-indigo-50 font-medium text-indigo-800" : "bg-white text-slate-600 hover:bg-slate-50"}`;
+    `inline-flex min-h-11 items-center rounded-full border px-3.5 text-xs ${active ? "border-indigo-300 bg-indigo-50 font-medium text-indigo-800" : "bg-white text-slate-600 hover:bg-slate-50"}`;
 
   return (
     <div className="grid h-full gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -236,7 +236,7 @@ export function DependencyMap({
             </button>
           )}
         </div>
-        <div className="min-h-0 flex-1 rounded-md border bg-[#fcfcfb]">
+        <div className="min-h-0 flex-1 rounded-md border bg-[#fcfcfb]" role="region" aria-label="Feature dependency map">
           {groups.length ? (
             <ReactFlow
               key={String(group)}
@@ -290,12 +290,12 @@ export function DependencyMap({
 
 function Legend() {
   return (
-    <p className="text-xs text-slate-500">
-      <span className="mr-1 inline-block h-0.5 w-5 align-middle" style={{ background: "#a8a7a0" }} /> shares verified PRs (shared
+    <p className="text-xs text-slate-600">
+      <span aria-hidden="true" className="mr-1 inline-block h-0.5 w-5 align-middle" style={{ background: "#a8a7a0" }} /> shares verified PRs (shared
       code, thicker = more) ·{" "}
-      <span className="mr-1 inline-block h-0.5 w-5 align-middle" style={{ background: STATUS.critical }} />
+      <span aria-hidden="true" className="mr-1 inline-block h-0.5 w-5 align-middle" style={{ background: STATUS.critical }} />
       A → B: a PR of B says it depends on a PR of A · border: <span style={{ color: STATUS.critical }}>critical</span> /{" "}
-      <span style={{ color: "#b88a0e" }}>warning</span> flag · dashed = removed from the release
+      <span className="text-warning">warning</span> flag · dashed = removed from the release
     </p>
   );
 }
@@ -413,7 +413,7 @@ function FeatureDetail({
           <ul className="space-y-1 text-xs">
             {chains.map((c) => (
               <li key={c.from + c.to} className="flex flex-wrap items-center gap-1">
-                {PR_NUM(c.to)} <State s={c.toState} /> <span className="text-slate-400">needs</span> {PR_NUM(c.from)} <State s={c.fromState} />
+                {PR_NUM(c.to)} <State s={c.toState} /> <span className="text-slate-600">needs</span> {PR_NUM(c.from)} <State s={c.fromState} />
                 {c.toState === "open" && c.fromState === "closed" && <span className="font-medium text-[#b02a2a]">blocker closed unmerged</span>}
               </li>
             ))}

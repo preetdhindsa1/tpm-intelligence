@@ -57,7 +57,11 @@ export function DelayChart({ m, recorded }: { m: MergeDates; recorded?: string }
         </p>
       )}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="h-[300px]">
+        <figure
+          className="h-[300px]"
+          role="img"
+          aria-label={`Merge dates forecast chart: ${m.done_now} of ${m.features} features merged so far; ${late.length} of ${open} open features below 50% odds of merging by release day.`}
+        >
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={rows} margin={{ top: 22, right: 24, bottom: 4, left: 0 }}>
               <XAxis
@@ -96,20 +100,20 @@ export function DelayChart({ m, recorded }: { m: MergeDates; recorded?: string }
               <Line dataKey="actual" stroke={ACTUAL} strokeWidth={2} dot={false} isAnimationActive={false} name="Merged so far" />
             </ComposedChart>
           </ResponsiveContainer>
-        </div>
+        </figure>
         <div className="space-y-2 text-sm">
           <ul className="space-y-1 text-xs text-slate-600">
             <li className="flex items-center gap-2">
-              <span className="h-0.5 w-5" style={{ background: ACTUAL }} /> Merged so far ({m.done_now} of {m.features})
+              <span aria-hidden="true" className="h-0.5 w-5" style={{ background: ACTUAL }} /> Merged so far ({m.done_now} of {m.features})
             </li>
             <li className="flex items-center gap-2">
-              <span className="h-0.5 w-5" style={{ background: FORECAST }} /> Forecast (expected count)
+              <span aria-hidden="true" className="h-0.5 w-5" style={{ background: FORECAST }} /> Forecast (expected count)
             </li>
             <li className="flex items-center gap-2">
-              <span className="h-3 w-5 rounded-sm" style={{ background: BAND }} /> Likely range (10th–90th percentile)
+              <span aria-hidden="true" className="h-3 w-5 rounded-sm" style={{ background: BAND }} /> Likely range (10th–90th percentile)
             </li>
           </ul>
-          <p className="border-t pt-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <p className="border-t pt-2 text-xs font-semibold uppercase tracking-wide text-slate-600">
             Likely to miss release day ({late.length} of {open} still open)
           </p>
           <ul className="max-h-40 space-y-1 overflow-y-auto text-xs">
@@ -121,35 +125,37 @@ export function DelayChart({ m, recorded }: { m: MergeDates; recorded?: string }
                 <span className="shrink-0 font-medium text-slate-800">{Math.round((f.by_release ?? 0) * 100)}%</span>
               </li>
             ))}
-            {!late.length && <li className="text-slate-500">None below 50% odds of merging by release day.</li>}
+            {!late.length && <li className="text-slate-600">None below 50% odds of merging by release day.</li>}
           </ul>
-          <p className="text-[11px] text-slate-500">% = odds the required code merges by release day.</p>
+          <p className="text-[11px] text-slate-600">% = odds the required code merges by release day.</p>
         </div>
       </div>
       <details className="text-xs text-slate-600">
-        <summary className="cursor-pointer">Show as table</summary>
-        <table className="mt-1 w-full text-left">
-          <thead className="text-slate-500">
-            <tr>
-              <th className="py-1 pr-2">Day</th>
-              <th className="py-1 pr-2">Merged so far</th>
-              <th className="py-1 pr-2">Forecast</th>
-              <th className="py-1">Likely range</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.day} className="border-t">
-                <td className="py-0.5 pr-2">
-                  {dateOf(r.day, m.code_freeze_at)} ({relDay(r.day)})
-                </td>
-                <td className="py-0.5 pr-2">{r.actual ?? ""}</td>
-                <td className="py-0.5 pr-2">{r.expected?.toFixed(1) ?? ""}</td>
-                <td className="py-0.5">{r.band ? `${Math.round(r.band[0])}–${Math.round(r.band[1])}` : ""}</td>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium text-slate-700">Show as table</summary>
+        <div className="mt-1 overflow-x-auto" tabIndex={0} role="region" aria-label="Merge dates forecast data">
+          <table className="w-full text-left">
+            <thead className="text-slate-600">
+              <tr>
+                <th scope="col" className="py-1 pr-2">Day</th>
+                <th scope="col" className="py-1 pr-2">Merged so far</th>
+                <th scope="col" className="py-1 pr-2">Forecast</th>
+                <th scope="col" className="py-1">Likely range</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.day} className="border-t">
+                  <td className="py-0.5 pr-2">
+                    {dateOf(r.day, m.code_freeze_at)} ({relDay(r.day)})
+                  </td>
+                  <td className="py-0.5 pr-2">{r.actual ?? ""}</td>
+                  <td className="py-0.5 pr-2">{r.expected?.toFixed(1) ?? ""}</td>
+                  <td className="py-0.5">{r.band ? `${Math.round(r.band[0])}–${Math.round(r.band[1])}` : ""}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </details>
       <p className="text-[11px] text-slate-500">
         {m.note}

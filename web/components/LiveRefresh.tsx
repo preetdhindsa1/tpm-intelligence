@@ -35,8 +35,8 @@ export function LiveRefresh({ release }: { release: string }) {
 
   const dot = state === "live" ? "bg-emerald-500" : state === "offline" ? "bg-rose-500" : "bg-amber-400";
   return (
-    <span className="inline-flex items-center gap-2 text-xs text-slate-500" aria-live="polite">
-      <span className={`h-2 w-2 rounded-full ${dot}`} />
+    <span className="inline-flex items-center gap-2 text-xs text-slate-600" aria-live="polite">
+      <span aria-hidden="true" className={`h-2 w-2 rounded-full ${dot}`} />
       {state === "live" ? "Live" : state === "offline" ? "Live updates offline" : "Connecting"}
       {updatedAt ? ` · updated ${updatedAt.slice(11, 19)} UTC` : ""}
     </span>
