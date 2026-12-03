@@ -67,7 +67,7 @@ export default async function DependenciesPage({
             machine-readable dependency field, so this shows what the data says and nothing deeper. Data as of {formatUtc(data.as_of)}.
           </p>
         </div>
-        <Link href={toggle} className="rounded-md border bg-white px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50">
+        <Link href={toggle} className="inline-flex min-h-11 items-center rounded-md border bg-white px-3 text-sm text-slate-700 hover:bg-slate-50">
           {includeRemoved ? "Hide removed features" : "Include removed features"}
         </Link>
       </div>
@@ -101,13 +101,13 @@ export default async function DependenciesPage({
           <h2 className="font-heading font-semibold text-slate-800">Open PRs waiting on an unmerged PR</h2>
           <p className="mb-3 text-xs text-slate-500">The PR text says it depends on another PR that has not merged.</p>
           {data.waiting.length ? (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Open PRs waiting on an unmerged PR">
             <table className="w-full text-sm">
-              <thead className="text-left text-xs uppercase text-slate-500">
+              <thead className="text-left text-xs uppercase text-slate-600">
                 <tr>
-                  <th className="py-1 pr-2">Open PR</th>
-                  <th className="py-1 pr-2">Waits on</th>
-                  <th className="py-1">Feature</th>
+                  <th scope="col" className="py-1 pr-2">Open PR</th>
+                  <th scope="col" className="py-1 pr-2">Waits on</th>
+                  <th scope="col" className="py-1">Feature</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -180,14 +180,14 @@ function StandaloneTable({ rows, project, release }: { rows: DepFeature[]; proje
     <section className="rounded-lg border bg-white p-4 shadow-sm">
       <h2 className="font-heading font-semibold text-slate-800">Stand-alone features ({rows.length})</h2>
       <p className="mb-3 text-xs text-slate-500">No shared PRs and no stated dependency on another feature.</p>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Stand-alone features">
         <table className="min-w-full text-sm">
-          <thead className="text-left text-xs uppercase text-slate-500">
+          <thead className="text-left text-xs uppercase text-slate-600">
             <tr>
-              <th className="py-1 pr-3">Feature</th>
-              <th className="py-1 pr-3">{vocab(project).teams}</th>
-              <th className="py-1 pr-3">PRs</th>
-              <th className="py-1">Outcome</th>
+              <th scope="col" className="py-1 pr-3">Feature</th>
+              <th scope="col" className="py-1 pr-3">{vocab(project).teams}</th>
+              <th scope="col" className="py-1 pr-3">PRs</th>
+              <th scope="col" className="py-1">Outcome</th>
             </tr>
           </thead>
           <tbody className="divide-y">
@@ -208,7 +208,7 @@ function StandaloneTable({ rows, project, release }: { rows: DepFeature[]; proje
                     {merged}/{f.prs.length} merged{open ? ` · ${open} open` : ""}
                   </td>
                   <td className="py-1.5 text-xs">
-                    <span className="mr-1 inline-block h-2 w-2 rounded-sm" style={{ background: STATUS[meta.status] }} />
+                    <span aria-hidden="true" className="mr-1 inline-block h-2 w-2 rounded-sm" style={{ background: STATUS[meta.status] }} />
                     {meta.label}
                   </td>
                 </tr>

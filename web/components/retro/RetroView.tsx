@@ -51,7 +51,7 @@ export function RetroView({ retro, patterns, said }: { retro: Retro; patterns: P
             ))}
           </ul>
         )}
-        {hidden && <p className="mt-2 text-sm text-slate-500">{hidden}</p>}
+        {hidden && <p className="mt-2 text-sm text-slate-600">{hidden}</p>}
       </section>
       <section>
         <h2 className="font-heading text-lg font-semibold">Said versus showed</h2>

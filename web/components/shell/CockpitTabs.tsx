@@ -12,7 +12,7 @@ export function CockpitTabs({ project, release }: { project: string; release: st
   const here = cockpitSection(path);
   if (here === null) return null;
   return (
-    <nav aria-label="Live Cockpit sections" className="flex flex-wrap gap-x-5 border-b border-slate-200">
+    <nav aria-label="Live Cockpit sections" className="flex flex-wrap gap-x-2 border-b border-slate-200 sm:gap-x-4">
       {COCKPIT_SECTIONS.map((s) => {
         const current = s.suffix === here;
         return (
@@ -20,7 +20,7 @@ export function CockpitTabs({ project, release }: { project: string; release: st
             key={s.label}
             href={releasePath(project, release, s.suffix)}
             aria-current={current ? "page" : undefined}
-            className={`-mb-px inline-flex min-h-11 items-center border-b-2 px-1 text-sm ${
+            className={`-mb-px inline-flex min-h-11 min-w-11 items-center justify-center border-b-2 px-2 text-sm ${
               current ? "border-action font-medium text-action" : "border-transparent text-slate-600 hover:text-slate-900"
             }`}
           >

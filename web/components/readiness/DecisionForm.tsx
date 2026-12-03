@@ -41,19 +41,22 @@ export function DecisionForm({ release }: { release: string }) {
   return (
     <form onSubmit={submit} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5">
       <h2 className="font-heading text-lg font-semibold">Record a decision</h2>
-      <div className="flex flex-wrap gap-2">
-        {CHOICES.map((choice) => (
-          <label key={choice} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm">
-            <input type="radio" name="decision" checked={decision === choice} onChange={() => setDecision(choice)} />
-            {decisionLabel(choice)}
-          </label>
-        ))}
-      </div>
+      <fieldset>
+        <legend className="mb-2 text-sm font-medium text-slate-700">Decision</legend>
+        <div className="flex flex-wrap gap-2">
+          {CHOICES.map((choice) => (
+            <label key={choice} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm">
+              <input type="radio" name="decision" checked={decision === choice} onChange={() => setDecision(choice)} />
+              {decisionLabel(choice)}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <label className="block text-sm text-slate-600">
         Note
         <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900" />
       </label>
-      {error && <p className="text-sm text-critical">{error}</p>}
+      {error && <p role="alert" className="text-sm text-critical">{error}</p>}
       <button type="submit" disabled={busy} className="inline-flex min-h-11 items-center rounded-lg bg-action px-4 text-sm font-semibold text-white disabled:opacity-50">
         {busy ? "Saving" : "Save decision"}
       </button>

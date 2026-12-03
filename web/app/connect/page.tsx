@@ -100,13 +100,13 @@ function StepReleases({ programs }: { programs: Program[] }) {
     <>
       <h2 className="font-heading text-2xl font-semibold">Describe your releases</h2>
       <p className="mt-1 text-slate-600">Four dates per release. The stage, the flags and the forecast all use them.</p>
-      <div className="mt-6 overflow-x-auto">
+      <div className="mt-6 overflow-x-auto" tabIndex={0} role="region" aria-label="Release dates">
         <table className="w-full min-w-[560px] text-sm">
-          <thead className="border-b border-slate-200 text-left text-xs uppercase tracking-wider text-slate-500">
+          <thead className="border-b border-slate-200 text-left text-xs uppercase tracking-wider text-slate-600">
             <tr>
-              <th className="py-3 pr-4">Date</th>
-              <th className="py-3 pr-4">What it means</th>
-              {example && <th className="py-3 pr-4">Example: {programTitle(example.display_name, example.release, example.has_lab)}</th>}
+              <th scope="col" className="py-3 pr-4">Date</th>
+              <th scope="col" className="py-3 pr-4">What it means</th>
+              {example && <th scope="col" className="py-3 pr-4">Example: {programTitle(example.display_name, example.release, example.has_lab)}</th>}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">

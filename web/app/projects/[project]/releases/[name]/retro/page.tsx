@@ -14,7 +14,12 @@ export default async function RetroPage({ params }: { params: Promise<{ project:
     retro = await fetchRetro(release.project, release.name);
   } catch (e) {
     if (e instanceof ApiError && isMissingRetro(e.status)) {
-      return <p className="text-sm text-slate-600">{NOT_COMPUTED}</p>;
+      return (
+        <section className="space-y-2">
+          <h1 className="font-heading text-3xl font-bold tracking-tight">Retro</h1>
+          <p className="text-sm text-slate-600">{NOT_COMPUTED}</p>
+        </section>
+      );
     }
     const detail = e instanceof ApiError ? e.message : "The retro API failed";
     return <ErrorState title="Retro could not be loaded" detail={detail} />;

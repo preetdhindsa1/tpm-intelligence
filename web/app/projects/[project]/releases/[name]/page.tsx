@@ -91,7 +91,7 @@ export default async function ReleasePage({ params }: { params: Promise<{ projec
       <details className="group rounded-2xl border border-slate-200 bg-white">
         <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-6 text-sm font-semibold text-slate-800">
           <span>More detail: merge dates, dependencies and every feature ({current.length} in, {removed.length} removed)</span>
-          <span aria-hidden className="text-slate-400 group-open:rotate-180">▾</span>
+          <span aria-hidden className="text-slate-600 group-open:rotate-180">▾</span>
         </summary>
         <div className="space-y-6 border-t border-slate-100 px-6 py-6">
           <div className="flex justify-end"><LiveRefresh release={name} /></div>
@@ -209,7 +209,7 @@ function Brief({ update, href }: { update: ExecUpdate | null; href: string }) {
   if (!update) {
     return (
       <p className="text-sm text-slate-600">
-        No update drafted yet. <Link href={href} className="font-semibold text-action hover:underline">Draft one →</Link>
+        No update drafted yet. <Link href={href} className="font-semibold text-action underline underline-offset-2 hover:text-indigo-800">Draft one →</Link>
       </p>
     );
   }
@@ -223,13 +223,13 @@ function Brief({ update, href }: { update: ExecUpdate | null; href: string }) {
       ) : (
         <p className="inline-block rounded-lg bg-warning-bg px-3 py-1 text-sm font-medium text-warning">Draft, awaiting TPM approval</p>
       )}
-      {update.stale && <p className="mt-2 text-xs text-slate-500">Facts changed since this was drafted.</p>}
+      {update.stale && <p className="mt-2 text-xs text-slate-600">Facts changed since this was drafted.</p>}
       <ul className="mt-3 list-disc space-y-1.5 pl-5 text-slate-700">
         {claims.slice(0, 3).map((c) => <li key={c.text}>{c.text}</li>)}
       </ul>
-      <p className="mt-3 text-xs text-slate-500">
+      <p className="mt-3 text-xs text-slate-600">
         Every line checked against the data. {update.claims_removed} claim{update.claims_removed === 1 ? "" : "s"} removed.{" "}
-        <Link href={href} className="font-semibold text-action hover:underline">Open the update →</Link>
+        <Link href={href} className="font-semibold text-action underline underline-offset-2 hover:text-indigo-800">Open the update →</Link>
       </p>
     </div>
   );
@@ -239,16 +239,16 @@ function FeatureTable({ title, rows, project, release }: { title: string; rows: 
   return (
     <section>
       <h3 className="mb-2 font-heading font-semibold">{title}</h3>
-      <div className="overflow-x-auto rounded-lg border">
+      <div className="overflow-x-auto rounded-lg border" tabIndex={0} role="region" aria-label={title}>
         <table className="min-w-full text-sm">
-          <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
+          <thead className="bg-slate-50 text-left text-xs uppercase text-slate-600">
             <tr>
-              <th className="px-3 py-2">Feature</th>
-              <th className="px-3 py-2">{vocab(project).teams}</th>
-              <th className="px-3 py-2">Stage</th>
-              <th className="px-3 py-2">Odds by Code Freeze</th>
-              <th className="px-3 py-2">Flags</th>
-              <th className="px-3 py-2">Linked PRs</th>
+              <th scope="col" className="px-3 py-2">Feature</th>
+              <th scope="col" className="px-3 py-2">{vocab(project).teams}</th>
+              <th scope="col" className="px-3 py-2">Stage</th>
+              <th scope="col" className="px-3 py-2">Odds by Code Freeze</th>
+              <th scope="col" className="px-3 py-2">Flags</th>
+              <th scope="col" className="px-3 py-2">Linked PRs</th>
             </tr>
           </thead>
           <tbody className="divide-y">

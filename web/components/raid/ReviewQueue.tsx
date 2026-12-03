@@ -84,7 +84,7 @@ export function ReviewQueue({ queue, summary }: { queue: RaidList; summary: Raid
       </div>
       {queue.synthetic && <p className="inline-block rounded-full bg-warning-bg px-3 py-1 text-sm font-medium text-warning">Synthetic data</p>}
       <ApproverNote me={me} action="confirm, edit or reject RAID items" />
-      <p className="text-sm text-slate-500">j and k move. c confirms, e edits, r rejects. Quotes stay as the meeting said them.</p>
+      <p className="text-sm text-slate-600">j and k move. c confirms, e edits, r rejects. Quotes stay as the meeting said them.</p>
       {notice && <p role="status" className="rounded-lg bg-healthy-bg px-4 py-3 text-sm font-medium text-healthy">{notice}</p>}
       {error && <p role="alert" className="rounded-lg bg-critical-bg px-4 py-3 text-sm text-critical">{error}</p>}
       {items.length === 0 ? (

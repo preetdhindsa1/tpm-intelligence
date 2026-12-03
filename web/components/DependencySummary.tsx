@@ -71,12 +71,12 @@ export function DependencySummary({ project, release, data }: { project: string;
         })}
       </ul>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-2 text-xs text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-2 text-xs text-slate-600">
         <span>
-          Border: <span style={{ color: STATUS.critical }}>critical</span> / <span style={{ color: "#b88a0e" }}>warning</span> flag. Verified
+          Border: <span style={{ color: STATUS.critical }}>critical</span> / <span className="text-warning">warning</span> flag. Verified
           links only.
         </span>
-        <Link href={page} className="font-medium text-action hover:underline">
+        <Link href={page} className="inline-flex min-h-11 items-center font-medium text-action hover:underline">
           Explore the map →
         </Link>
       </div>

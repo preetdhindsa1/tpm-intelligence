@@ -72,10 +72,10 @@ export default async function FeaturePage({ params }: { params: Promise<{ projec
         <section className="space-y-4 lg:col-span-2">
           <div className="rounded-lg border bg-white p-4">
             <h2 className="font-heading mb-2 font-medium">Linked pull requests (verified)</h2>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Linked pull requests">
             <table className="min-w-full text-sm">
-              <thead className="text-left text-xs uppercase text-slate-500">
-                <tr><th className="py-1">PR</th><th>State</th><th>Opened</th><th>Merged</th><th>Review rounds</th><th>Code Freeze</th></tr>
+              <thead className="text-left text-xs uppercase text-slate-600">
+                <tr><th scope="col" className="py-1">PR</th><th scope="col">State</th><th scope="col">Opened</th><th scope="col">Merged</th><th scope="col">Review rounds</th><th scope="col">Code Freeze</th></tr>
               </thead>
               <tbody className="divide-y">
                 {f.pull_requests.map((p) => (
@@ -110,7 +110,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ projec
             )}
           </div>
           <details className="rounded-lg border bg-white p-4 text-xs">
-            <summary className="cursor-pointer font-medium">Measured inputs behind the odds</summary>
+            <summary className="inline-flex min-h-11 cursor-pointer items-center font-medium">Measured inputs behind the odds</summary>
             <pre className="mt-2 overflow-x-auto whitespace-pre-wrap">{JSON.stringify(f.assumptions, null, 2)}</pre>
           </details>
         </section>

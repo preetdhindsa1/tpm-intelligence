@@ -30,7 +30,7 @@ function changed(c: PoolChange | undefined): boolean {
 }
 
 function Delta({ d }: { d: SimDelta | null }) {
-  if (!d) return <span className="text-slate-400">—</span>;
+  if (!d) return <span className="text-slate-600">—</span>;
   const tone =
     d.tone === "same"
       ? "text-slate-500"
@@ -73,19 +73,19 @@ function Results({ sim, onlyChanged }: { sim: Simulation; onlyChanged: boolean }
   const order = (a: PoolOutcome, b: PoolOutcome) => Number(a.pool === "other") - Number(b.pool === "other") || a.pool.localeCompare(b.pool);
   const rows = [...sim.baseline.pools].sort(order).filter((p) => !onlyChanged || touched.has(p.pool) || sim.scenario.scenario.arrival_multiplier !== 1);
   return (
-    <div className="overflow-x-auto rounded-lg border bg-white">
-      <div className="overflow-x-auto"><table className="w-full text-left text-sm [&_td]:px-3 [&_th]:px-3">
-        <thead className="bg-slate-50 text-xs text-slate-500">
+    <div className="rounded-lg border bg-white">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Every pool, baseline vs scenario"><table className="w-full text-left text-sm [&_td]:px-3 [&_th]:px-3">
+        <thead className="bg-slate-50 text-xs text-slate-600">
           <tr>
-            <th className="py-2">Pool</th>
-            <th>Reviewers</th>
-            <th>Review wait · baseline</th>
-            <th>Review wait · scenario</th>
-            <th>Δ</th>
-            <th>Merged by {sim.horizon_label} · baseline</th>
-            <th>Merged · scenario</th>
-            <th>Δ</th>
-            <th>Not merged · scenario</th>
+            <th scope="col" className="py-2">Pool</th>
+            <th scope="col">Reviewers</th>
+            <th scope="col">Review wait · baseline</th>
+            <th scope="col">Review wait · scenario</th>
+            <th scope="col">Δ</th>
+            <th scope="col">Merged by {sim.horizon_label} · baseline</th>
+            <th scope="col">Merged · scenario</th>
+            <th scope="col">Δ</th>
+            <th scope="col">Not merged · scenario</th>
           </tr>
         </thead>
         <tbody>
@@ -125,15 +125,15 @@ function Compare({ a, b }: { a: SavedScenario; b: SavedScenario }) {
           <span className="ml-2 text-xs font-normal text-amber-700">(different calibrations: not directly comparable)</span>
         )}
       </p>
-      <div className="overflow-x-auto"><table className="w-full text-left text-sm">
-        <thead className="text-xs text-slate-500">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Saved scenario comparison"><table className="w-full text-left text-sm">
+        <thead className="text-xs text-slate-600">
           <tr>
-            <th className="py-2">Pool</th>
-            <th>Wait · {a.name}</th>
-            <th>Wait · {b.name}</th>
-            <th>Δ</th>
-            <th>Merged · {a.name}</th>
-            <th>Merged · {b.name}</th>
+            <th scope="col" className="py-2">Pool</th>
+            <th scope="col">Wait · {a.name}</th>
+            <th scope="col">Wait · {b.name}</th>
+            <th scope="col">Δ</th>
+            <th scope="col">Merged · {a.name}</th>
+            <th scope="col">Merged · {b.name}</th>
           </tr>
         </thead>
         <tbody>
@@ -180,17 +180,17 @@ function Assumptions({ info }: { info: SimulatorInfo }) {
         real PR&apos;s review path from the source releases; a reviewer spends about {daysLabel(info.effort_days)} per round (fitted). A PR&apos;s pool is
         its first sig/* label. Reviewers are counted per pool, never per person.
       </p>
-      <div className="mt-3 overflow-x-auto">
+      <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Measured simulator assumptions">
         <table className="w-full min-w-[720px] text-sm">
           <thead className="border-b border-slate-200">
             <tr>
-              <th className={TH}>Pool</th>
-              <th className={TH}>Reviewers now</th>
-              <th className={TH}>New PRs / week</th>
-              <th className={TH}>Open PRs</th>
-              <th className={TH}>First review wait</th>
-              <th className={TH}>Follow-up wait</th>
-              <th className={TH}>PRs measured</th>
+              <th scope="col" className={TH}>Pool</th>
+              <th scope="col" className={TH}>Reviewers now</th>
+              <th scope="col" className={TH}>New PRs / week</th>
+              <th scope="col" className={TH}>Open PRs</th>
+              <th scope="col" className={TH}>First review wait</th>
+              <th scope="col" className={TH}>Follow-up wait</th>
+              <th scope="col" className={TH}>PRs measured</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -222,7 +222,11 @@ function OutcomeCard({ title, o, horizon, scenario }: { title: string; o: PoolOu
       <p className="mt-1 text-sm">{merged ? merged.line : "Running the simulator…"}</p>
       <p className="mt-3 text-sm">
         Median review wait <strong>{o?.review_wait_days ? daysLabel(o.review_wait_days.median) : "—"}</strong>
-        {o?.review_wait_days && <span className="opacity-75"> ({daysLabel(o.review_wait_days.low)}–{daysLabel(o.review_wait_days.high)})</span>}
+        {o?.review_wait_days && (
+          <span className={scenario ? "text-indigo-800" : "text-slate-600"}>
+            {" "}({daysLabel(o.review_wait_days.low)}–{daysLabel(o.review_wait_days.high)})
+          </span>
+        )}
       </p>
     </div>
   );
@@ -409,7 +413,7 @@ export function Simulator({ release, cockpit, program, freezeLabel }: { release:
             <OutcomeCard title={`Scenario · ${leverInfo.scenario}`} o={pick(sim?.scenario)} horizon={sim?.horizon_label ?? info.horizon_label} scenario />
           </div>
           {sim && !busy && <p className="mt-4 rounded-xl bg-ink px-5 py-4 text-sm leading-6 text-white">{runNote(sim, target, leverInfo.scenario)}</p>}
-          {runError && <p className="mt-3 text-sm text-critical">{runError}</p>}
+          {runError && <p role="alert" className="mt-3 text-sm text-critical">{runError}</p>}
           {notes.length > 0 && <p className="mt-3 text-xs text-slate-500">Scenario: {notes.map((n) => n.replace(/^sig\/[\w-]+: /, "")).join(" · ")}</p>}
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <input placeholder="Scenario name" aria-label="Scenario name" value={name} maxLength={128} onChange={(e) => setName(e.target.value)}
@@ -433,7 +437,7 @@ export function Simulator({ release, cockpit, program, freezeLabel }: { release:
         <details className="group rounded-2xl border border-slate-200 bg-white">
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-6 text-sm font-semibold text-slate-800">
             <span>Every pool, baseline vs scenario · until {sim.horizon_label}</span>
-            <span aria-hidden className="text-slate-400 group-open:rotate-180">▾</span>
+            <span aria-hidden className="text-slate-600 group-open:rotate-180">▾</span>
           </summary>
           <div className="border-t border-slate-100 p-4"><Results sim={sim} onlyChanged={false} /></div>
         </details>
@@ -442,24 +446,27 @@ export function Simulator({ release, cockpit, program, freezeLabel }: { release:
       <section id="saved" className="scroll-mt-6 rounded-2xl border border-slate-200 bg-white p-6">
         <h2 className="font-heading text-xl font-semibold">Saved scenarios</h2>
         {saved.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-500">None yet. Name a scenario and choose &quot;Save scenario&quot;.</p>
+          <p className="mt-2 text-sm text-slate-600">None yet. Name a scenario and choose &quot;Save scenario&quot;.</p>
         ) : (
           <ul className="mt-2 divide-y text-sm">
             {saved.map((s) => (
-              <li key={s.id} className="flex min-h-11 items-center gap-3 py-1.5">
-                <input type="checkbox" checked={picked.includes(s.id)} aria-label={`Compare ${s.name}`}
-                  onChange={(e) => setPicked((p) => (e.target.checked ? [...p.filter((x) => x !== s.id), s.id].slice(-2) : p.filter((x) => x !== s.id)))} />
-                <span className="font-medium">{s.name}</span>
-                <span className="text-slate-500">{formatUtc(s.created_at)}</span>
-                <button type="button" onClick={() => setSim(teamHorizon(s.result, freezeLabel))} className="ml-auto text-action hover:underline">Show</button>
+              <li key={s.id} className="flex min-h-11 flex-wrap items-center gap-3 py-1">
+                <label className="flex min-h-11 cursor-pointer items-center gap-3">
+                  <input type="checkbox" checked={picked.includes(s.id)} aria-label={`Compare ${s.name}`}
+                    className="h-4 w-4"
+                    onChange={(e) => setPicked((p) => (e.target.checked ? [...p.filter((x) => x !== s.id), s.id].slice(-2) : p.filter((x) => x !== s.id)))} />
+                  <span className="font-medium">{s.name}</span>
+                </label>
+                <span className="text-slate-600">{formatUtc(s.created_at)}</span>
+                <button type="button" onClick={() => setSim(teamHorizon(s.result, freezeLabel))} className="ml-auto inline-flex min-h-11 items-center px-3 font-medium text-action hover:underline">Show</button>
               </li>
             ))}
           </ul>
         )}
         {compared.length === 2 && <div className="mt-3"><Compare a={compared[0]} b={compared[1]} /></div>}
-        {saved.length > 1 && compared.length < 2 && <p className="mt-2 text-xs text-slate-500">Tick two scenarios to compare them.</p>}
-        <p className="mt-3 text-xs text-slate-500">
-          Decisions go into the <Link href={`${cockpit}/update`} className="text-action hover:underline">executive update</Link> only after a person approves it.
+        {saved.length > 1 && compared.length < 2 && <p className="mt-2 text-xs text-slate-600">Tick two scenarios to compare them.</p>}
+        <p className="mt-3 text-xs text-slate-600">
+          Decisions go into the <Link href={`${cockpit}/update`} className="text-action underline underline-offset-2 hover:text-indigo-800">executive update</Link> only after a person approves it.
         </p>
       </section>
     </div>
